@@ -2,7 +2,7 @@
     "$schema": "https://getcomposer.org/schema.json",
     "name": "typingleague/typingleague",
     "type": "project",
-    "description": "Keyzo: keyboard learning and typing competition platform.",
+    "description": "Keyliga: keyboard learning and typing competition platform.",
     "keywords": [
         "typing",
         "education",

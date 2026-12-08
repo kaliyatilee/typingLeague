@@ -1,6 +1,6 @@
 {
     "$schema": "https://www.schemastore.org/package.json",
-    "name": "keyzo",
+    "name": "keyliga",
     "private": true,
     "type": "module",
     "scripts": {

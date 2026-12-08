@@ -5,13 +5,13 @@ export default function Terms() {
     return (
         <ProsePage
             title="Terms and Conditions"
-            description="The rules for using Keyzo."
+            description="The rules for using Keyliga."
             lead={<LegalDraftNotice />}
         >
             <section>
-                <h2>Using Keyzo</h2>
+                <h2>Using Keyliga</h2>
                 <p>
-                    Keyzo is a website for learning and practising typing. By
+                    Keyliga is a website for learning and practising typing. By
                     creating an account you agree to use it fairly and to keep
                     your password private.
                 </p>

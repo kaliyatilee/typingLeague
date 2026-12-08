@@ -160,7 +160,7 @@ return [
     |
     */
 
-    // Email verification stays registered even when Keyzo skips it
+    // Email verification stays registered even when Keyliga skips it
     // (KEYMASTER_REQUIRE_EMAIL_VERIFICATION=false): the frontend's generated
     // route helpers import these routes, and this file is loaded before
     // config/keymaster.php, so it cannot read that setting anyway.

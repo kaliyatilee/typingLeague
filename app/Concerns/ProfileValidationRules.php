@@ -16,7 +16,7 @@ trait ProfileValidationRules
      */
     private static array $reservedUsernames = [
         'admin', 'administrator', 'root', 'system', 'support', 'staff', 'teacher',
-        'moderator', 'keymaster', 'typingleague', 'keyzo', 'anonymous', 'null', 'undefined', 'me', 'settings',
+        'moderator', 'keymaster', 'typingleague', 'keyzo', 'keyliga', 'anonymous', 'null', 'undefined', 'me', 'settings',
     ];
 
     /**

@@ -1,6 +1,6 @@
-# Keyzo
+# Keyliga
 
-**Learn to type, climb the league.**
+**Type it. Beat it. Lead it.**
 
 > Formerly KeyMaster, then TypingLeague. Internal names (`config/keymaster.php`, `KEYMASTER_*` variables, `keymaster:*` commands, database names) keep the old name so existing installs keep working.
 

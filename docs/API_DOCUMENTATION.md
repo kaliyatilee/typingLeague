@@ -1,6 +1,6 @@
 # Routes
 
-Keyzo uses Inertia (server routes returning pages), not a public JSON API. A versioned JSON API with Sanctum can be added for a mobile app later.
+Keyliga uses Inertia (server routes returning pages), not a public JSON API. A versioned JSON API with Sanctum can be added for a mobile app later.
 
 | Method           | URI                                                                                                     | Name                                                    | Protection                                                                                                                                                                                                                                                                                                           |
 | ---------------- | ------------------------------------------------------------------------------------------------------- | ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

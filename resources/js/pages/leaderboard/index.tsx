@@ -36,7 +36,7 @@ export default function LeaderboardIndex({
             <Head title="Leaderboard">
                 <meta
                     name="description"
-                    content="The fastest verified typists on Keyzo today, this week, this month and of all time."
+                    content="The fastest verified typists on Keyliga today, this week, this month and of all time."
                 />
             </Head>
             <section className="mx-auto max-w-3xl px-4 py-12 sm:px-6">

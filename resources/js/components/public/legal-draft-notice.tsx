@@ -8,7 +8,7 @@ export default function LegalDraftNotice() {
             role="note"
             className="rounded-xl border border-xp/40 bg-xp/10 p-4 text-sm text-xp-foreground dark:text-xp"
         >
-            Draft for review. This page describes how Keyzo is designed to
+            Draft for review. This page describes how Keyliga is designed to
             handle your information. It has not yet been reviewed by a lawyer
             and will be updated before public launch.
         </p>

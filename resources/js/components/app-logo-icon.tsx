@@ -1,6 +1,6 @@
 import type { SVGAttributes } from 'react';
 
-/** Keyzo mark: a keycap with a "K". */
+/** Keyliga mark: a keycap with a "K". */
 export default function AppLogoIcon(props: SVGAttributes<SVGElement>) {
     return (
         <svg
