@@ -59,7 +59,9 @@ Demo accounts (local only, password `password`):
 Create the first real administrator in any environment with:
 
 ```bash
-php artisan keymaster:create-admin you@example.com your_username --name="Your Name"
+php artisan keymaster:create-admin you@example.com your_username --name="Your Name" --owner
+# Owners can change plans and prices, payment keys and ads (Admin → Settings).
+# Make another administrator an Owner:  php artisan keymaster:make-owner their_username
 ```
 
 ## Testing

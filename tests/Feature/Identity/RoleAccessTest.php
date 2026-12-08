@@ -76,7 +76,7 @@ class RoleAccessTest extends TestCase
             $titles($teacher, 'teacher.dashboard'),
         );
         $this->assertSame(
-            ['Dashboard', 'Users', 'Teacher requests', 'Billing', 'Courses', 'Lessons', 'Classes', 'Challenges', 'Achievements', 'Analytics', 'Settings'],
+            ['Dashboard', 'Users', 'Teacher requests', 'Billing', 'Courses', 'Lessons', 'Classes', 'Challenges', 'Achievements', 'Analytics'],
             $titles($admin, 'admin.dashboard'),
         );
     }

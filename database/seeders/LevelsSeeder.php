@@ -34,7 +34,7 @@ class LevelsSeeder extends Seeder
     public function run(): void
     {
         foreach (self::LEVELS as [$number, $name, $xp]) {
-            Level::query()->updateOrCreate(
+            Level::query()->firstOrCreate(
                 ['level_number' => $number],
                 ['name' => $name, 'xp_required' => $xp],
             );

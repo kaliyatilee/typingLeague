@@ -22,7 +22,7 @@ class CourseCatalogSeeder extends Seeder
         $courses = require __DIR__.'/content/courses.php';
 
         foreach ($courses as $order => $data) {
-            $course = Course::withTrashed()->updateOrCreate(['slug' => $data['slug']], [
+            $course = Course::withTrashed()->firstOrCreate(['slug' => $data['slug']], [
                 'title' => $data['title'],
                 'description' => $data['description'],
                 'level' => $data['level'],
@@ -34,7 +34,7 @@ class CourseCatalogSeeder extends Seeder
             foreach ($data['lessons'] as $position => $row) {
                 [$slug, $title, $mode, $difficulty, $minutes, $accuracy, $wpm, $xp, $backspace, $limit, $description, $instructions, $text] = $row;
 
-                $lesson = Lesson::withTrashed()->updateOrCreate(
+                $lesson = Lesson::withTrashed()->firstOrCreate(
                     ['course_id' => $course->id, 'slug' => $slug],
                     [
                         'title' => $title,
@@ -64,7 +64,7 @@ class CourseCatalogSeeder extends Seeder
         foreach ($passages as [$title, $body]) {
             $body = TextNormaliser::normalise($body);
 
-            TextPassage::query()->updateOrCreate(
+            TextPassage::query()->firstOrCreate(
                 ['source' => 'system', 'title' => $title],
                 [
                     'language' => 'en',
@@ -80,9 +80,9 @@ class CourseCatalogSeeder extends Seeder
     private function syncContent(Lesson $lesson, string $body): void
     {
         $checksum = hash('sha256', $body);
-        $current = $lesson->contents()->where('is_current', true)->first();
 
-        if ($current !== null && $current->checksum === $checksum) {
+        // Only for new lessons: text edited in the admin area is never replaced.
+        if ($lesson->contents()->exists()) {
             return;
         }
 

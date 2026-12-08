@@ -27,8 +27,14 @@ enum Permission: string
     case GamificationManage = 'gamification.manage';
     case AttemptsModerate = 'attempts.moderate';
     case MonetisationManage = 'monetisation.manage';
-    case SettingsManage = 'settings.manage';
     case AuditView = 'audit.view';
+
+    // Owner only: money and secrets
+    case SettingsManage = 'settings.manage';
+    case PlansManage = 'plans.manage';
+
+    /** Permissions only the Owner holds (payment keys, ads, plans and prices). */
+    public const OWNER_ONLY = [self::SettingsManage, self::PlansManage];
 
     public function label(): string
     {
@@ -46,7 +52,11 @@ enum Permission: string
                 self::Practice, self::TeacherAccess, self::ClassesManage,
                 self::AssignmentsManage, self::CompetitionsManage, self::ReportsDownload,
             ],
-            RoleName::Admin => self::cases(),
+            RoleName::Admin => array_values(array_filter(
+                self::cases(),
+                fn (self $p) => ! in_array($p, self::OWNER_ONLY, true),
+            )),
+            RoleName::Owner => self::cases(),
         };
     }
 }

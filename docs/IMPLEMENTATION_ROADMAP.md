@@ -7,7 +7,7 @@
 | 3     | Typing engine, scoring, tests, lessons, results, history, student dashboard                           | ✅ Complete            |
 | 4     | XP, levels, achievements, streaks, challenges, leaderboards                                           | ✅ Complete            |
 | 5     | Classroom: classes, join codes, school-managed accounts, assignments, analytics, competitions, Reverb | ✅ Complete            |
-| 6     | Admin portal                                                                                          | ⏳                     |
+| 6     | Admin portal                                                                                          | ✅ Complete            |
 | 7     | Monetisation: plans, schools, PayPal & Paynow, certificates, adult-only ads                           | ✅ Complete            |
 | 8     | QA, accessibility, performance, deployment                                                            | ⏳                     |
 

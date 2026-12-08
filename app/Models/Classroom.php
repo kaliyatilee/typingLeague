@@ -26,6 +26,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
  * @property CarbonInterface|null $archived_at
  * @property CarbonInterface|null $created_at
  * @property-read User $teacher
+ * @property-read School|null $school
  */
 class Classroom extends Model
 {
@@ -53,6 +54,12 @@ class Classroom extends Model
             'join_code_expires_at' => 'datetime',
             'archived_at' => 'datetime',
         ];
+    }
+
+    /** @return BelongsTo<School, $this> */
+    public function school(): BelongsTo
+    {
+        return $this->belongsTo(School::class);
     }
 
     /** @return BelongsTo<User, $this> */

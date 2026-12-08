@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\MobileConfigController;
 use App\Http\Controllers\Auth\ForcedPasswordController;
 use App\Http\Controllers\Auth\ParentalConsentController;
 use App\Http\Controllers\Billing\BillingController;
@@ -36,6 +37,11 @@ Route::name('pages.')->group(function () {
 });
 
 Route::get('courses/{course}', [CourseController::class, 'show'])->name('courses.show');
+
+// Public, non-secret settings for the mobile apps (AdMob IDs).
+Route::get('api/mobile/config', MobileConfigController::class)
+    ->middleware('throttle:60,1')
+    ->name('mobile.config');
 
 // Public certificate verification (linked from the certificate's QR code).
 Route::get('verify/{certificate}', [CertificateController::class, 'verify'])

@@ -7,10 +7,9 @@ use App\Models\PlanPrice;
 use Illuminate\Database\Seeder;
 
 /**
- * Plans and prices (USD cents). Prices are starting values: change them
- * here and re-run `php artisan db:seed --class=ReferenceDataSeeder`.
- * Existing subscriptions keep what was paid; new prices apply to new
- * payments only.
+ * Starting plans and prices (USD cents) for a new install. After that,
+ * the Owner changes them in Admin → Settings → Plans & prices; re-running
+ * the seeder only adds plans that are missing and never overwrites edits.
  *
  * Limits: null = unlimited.
  */
@@ -67,7 +66,7 @@ class PlanSeeder extends Seeder
     public function run(): void
     {
         foreach (self::PLANS as $order => $definition) {
-            $plan = Plan::query()->updateOrCreate(['key' => $definition['key']], [
+            $plan = Plan::query()->firstOrCreate(['key' => $definition['key']], [
                 'name' => $definition['name'],
                 'audience' => $definition['audience'],
                 'description' => $definition['description'],
@@ -78,7 +77,7 @@ class PlanSeeder extends Seeder
             ]);
 
             foreach ($definition['prices'] as $months => $cents) {
-                PlanPrice::query()->updateOrCreate(
+                PlanPrice::query()->firstOrCreate(
                     ['plan_id' => $plan->id, 'period_months' => $months, 'currency' => 'USD'],
                     ['amount_cents' => $cents, 'is_active' => true],
                 );

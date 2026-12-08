@@ -22,7 +22,7 @@ use function Laravel\Prompts\password;
  */
 class CreateAdminCommand extends Command
 {
-    protected $signature = 'keymaster:create-admin {email} {username} {--name=Administrator}';
+    protected $signature = 'keymaster:create-admin {email} {username} {--name=Administrator} {--owner : Also make them an Owner (plans, prices, payment keys, ads)}';
 
     protected $description = 'Create an administrator account';
 
@@ -69,7 +69,12 @@ class CreateAdminCommand extends Command
             (new UserStatistic)->forceFill(['user_id' => $user->id])->save();
 
             $assignRole->handle($user, RoleName::Admin);
-            $audit->record('admin.created_from_cli', $user);
+
+            if ($this->option('owner')) {
+                $assignRole->handle($user, RoleName::Owner);
+            }
+
+            $audit->record('admin.created_from_cli', $user, new: ['owner' => (bool) $this->option('owner')]);
         });
 
         $this->components->info("Administrator {$data['username']} created.");

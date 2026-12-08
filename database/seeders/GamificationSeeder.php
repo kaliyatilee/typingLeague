@@ -47,7 +47,7 @@ class GamificationSeeder extends Seeder
     public function run(): void
     {
         foreach (self::XP_RULES as [$key, $description, $xp, $cap]) {
-            XpRule::query()->updateOrCreate(['key' => $key], [
+            XpRule::query()->firstOrCreate(['key' => $key], [
                 'description' => $description,
                 'xp_amount' => $xp,
                 'daily_cap' => $cap,
@@ -56,7 +56,7 @@ class GamificationSeeder extends Seeder
         }
 
         foreach (self::ACHIEVEMENTS as $order => [$key, $name, $description, $icon, $criteria, $xp, $active]) {
-            Achievement::query()->updateOrCreate(['key' => $key], [
+            Achievement::query()->firstOrCreate(['key' => $key], [
                 'name' => $name,
                 'description' => $description,
                 'icon' => $icon,

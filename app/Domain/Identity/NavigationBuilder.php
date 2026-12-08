@@ -3,6 +3,7 @@
 namespace App\Domain\Identity;
 
 use App\Domain\Billing\Entitlements;
+use App\Enums\Permission;
 use App\Enums\RoleName;
 use App\Models\User;
 
@@ -26,7 +27,7 @@ class NavigationBuilder
         }
 
         return match (true) {
-            $user->hasRole(RoleName::Admin) => $this->admin(),
+            $user->hasRole(RoleName::Admin) => $this->admin($user),
             $user->hasRole(RoleName::Teacher) => $this->teacher($user),
             default => $this->student(),
         };
@@ -67,9 +68,9 @@ class NavigationBuilder
     }
 
     /** @return list<NavItem> */
-    private function admin(): array
+    private function admin(User $user): array
     {
-        return [
+        return array_values(array_filter([
             $this->item('Dashboard', 'admin.dashboard', 'layout-grid'),
             $this->item('Users', 'admin.users.index', 'users'),
             $this->item('Teacher requests', 'admin.teacher-requests.index', 'user-check', $this->pendingTeacherRequests()),
@@ -80,8 +81,9 @@ class NavigationBuilder
             $this->item('Challenges', 'admin.challenges', 'flame'),
             $this->item('Achievements', 'admin.achievements', 'award'),
             $this->item('Analytics', 'admin.analytics', 'chart-line'),
-            $this->item('Settings', 'admin.settings', 'settings'),
-        ];
+            // Owners only: plans and prices, payment keys, ads.
+            $user->hasPermission(Permission::SettingsManage->value) ? $this->item('Settings', 'admin.settings', 'settings') : null,
+        ]));
     }
 
     /**

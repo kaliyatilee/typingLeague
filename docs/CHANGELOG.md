@@ -1,5 +1,19 @@
 # Changelog
 
+## [Phase 6 – Admin portal] 2026-12-08
+
+### Added
+
+- **Owner** role (above Admin) for money and secrets, granted only from the command line (`keymaster:create-admin --owner`, `keymaster:make-owner`). The first administrator becomes Owner automatically when roles are seeded. Owner pages ask for the password again (every 15 minutes).
+- Admin → Settings (Owner only): plans and their 1/3/12-month prices and limits, new plans; PayPal and Paynow keys (encrypted, write-only, with a PayPal connection test); AdSense; AdMob IDs for a future mobile app (served at `GET /api/mobile/config`); certificate price and minimum accuracy. Saved settings override `.env`.
+- Admin pages that were "coming soon": Courses (create, edit, order, publish), Lessons (rules and versioned text), Classes and schools overview, Challenges (edit, archive, create now), Achievements, XP rules and levels, Analytics (30-day charts and totals).
+- `settings` table.
+
+### Changed
+
+- Seeders only add missing plans, courses, lessons, achievements, XP rules and levels; they never overwrite edits made in the admin area.
+- Plain administrators no longer see Settings.
+
 ## [Renamed to TypingLeague] 2026-12-03
 
 - The product is now called **TypingLeague** in the interface, emails, docs and default `APP_NAME`. New "T" keycap logo and favicons (replacing the default Laravel icon).

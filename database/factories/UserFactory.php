@@ -72,6 +72,12 @@ class UserFactory extends Factory
         });
     }
 
+    /** An administrator who is also an Owner (plans, prices, payment keys, ads). */
+    public function owner(): static
+    {
+        return $this->withRole(RoleName::Admin)->withRole(RoleName::Owner);
+    }
+
     public function unverified(): static
     {
         return $this->state(fn () => ['email_verified_at' => null]);

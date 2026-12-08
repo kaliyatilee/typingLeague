@@ -6,6 +6,7 @@ use App\Domain\Classrooms\Listeners\RecordClassroomResult;
 use App\Domain\Gamification\ApplyGamification;
 use App\Domain\Identity\Listeners\AutoApproveTeacherByDomain;
 use App\Domain\Identity\Listeners\RecordLastLogin;
+use App\Domain\Settings\SettingsStore;
 use App\Domain\Typing\Events\TypingAttemptRecorded;
 use App\Domain\Typing\Listeners\UpdateLessonProgress;
 use App\Domain\Typing\Listeners\UpdateUserStatistics;
@@ -36,6 +37,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Settings saved in the admin area override .env values.
+        $this->app->make(SettingsStore::class)->applyToConfig();
+
         $this->configureDefaults();
         $this->configureAuthorization();
         $this->configureEvents();

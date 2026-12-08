@@ -93,9 +93,25 @@ class PayPalGateway
             ->timeout(20);
     }
 
+    /**
+     * Checks the keys by asking PayPal for an access token. Throws
+     * GatewayException with PayPal's reason if they are wrong.
+     */
+    public function verifyCredentials(): void
+    {
+        Cache::forget($this->tokenCacheKey());
+        $this->token();
+    }
+
+    private function tokenCacheKey(): string
+    {
+        // Changing keys or mode in the admin area must not reuse an old token.
+        return 'paypal:token:'.hash('sha256', config('keymaster.payments.paypal.mode').'|'.config('keymaster.payments.paypal.client_id'));
+    }
+
     private function token(): string
     {
-        return Cache::remember('paypal:token:'.config('keymaster.payments.paypal.mode'), now()->addMinutes(30), function () {
+        return Cache::remember($this->tokenCacheKey(), now()->addMinutes(30), function () {
             $response = Http::baseUrl($this->baseUrl())
                 ->asForm()
                 ->withBasicAuth((string) config('keymaster.payments.paypal.client_id'), (string) config('keymaster.payments.paypal.secret'))

@@ -105,6 +105,24 @@ return [
         'slot_id' => env('ADSENSE_SLOT_ID'),
     ],
 
+    // AdMob is for the Android/iOS apps only (the website uses AdSense).
+    // The mobile app reads these IDs from GET /api/mobile/config.
+    'admob' => [
+        'enabled' => (bool) env('ADMOB_ENABLED', false),
+        'android' => [
+            'app_id' => env('ADMOB_ANDROID_APP_ID'),
+            'banner' => env('ADMOB_ANDROID_BANNER'),
+            'interstitial' => env('ADMOB_ANDROID_INTERSTITIAL'),
+            'rewarded' => env('ADMOB_ANDROID_REWARDED'),
+        ],
+        'ios' => [
+            'app_id' => env('ADMOB_IOS_APP_ID'),
+            'banner' => env('ADMOB_IOS_BANNER'),
+            'interstitial' => env('ADMOB_IOS_INTERSTITIAL'),
+            'rewarded' => env('ADMOB_IOS_REWARDED'),
+        ],
+    ],
+
     /*
     | Payments (prepaid plans and certificates). A gateway is offered only
     | when its keys are set. Amounts are in USD; the Paynow integration
