@@ -3,7 +3,7 @@
 ## Unreleased: renamed to Keyliga
 
 - The product is now **Keyliga** ("key league"), with the tagline "Type it. Beat it. Lead it." (typingleague.com and keyzo.com were not available.)
-- New "K" keycap logo, favicon and app icon.
+- New "Level-up K" logo: an indigo keycap whose K breaks out as a yellow arrow. Used in the app, the favicon and the home-screen icon, always in full colour.
 - The homepage headline is the tagline.
 - New installs name the top level "Keyliga Legend". Existing installs keep their level names; the Owner can rename them in Admin → Achievements.
 - `keyliga` (and the earlier `keyzo`) are reserved usernames.

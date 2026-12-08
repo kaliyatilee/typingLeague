@@ -48,9 +48,7 @@ export default function PublicLayout({
                         href={home()}
                         className="flex items-center gap-2 font-semibold"
                     >
-                        <span className="flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                            <AppLogoIcon className="size-5 fill-current" />
-                        </span>
+                        <AppLogoIcon className="size-8" />
                         <span>{name}</span>
                     </Link>
                     <ul className="hidden items-center gap-1 text-sm md:flex">
@@ -92,9 +90,7 @@ export default function PublicLayout({
                 <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 sm:px-6 md:grid-cols-4">
                     <div className="md:col-span-2">
                         <div className="flex items-center gap-2 font-semibold">
-                            <span className="flex size-7 items-center justify-center rounded-md bg-primary text-primary-foreground">
-                                <AppLogoIcon className="size-4 fill-current" />
-                            </span>
+                            <AppLogoIcon className="size-7" />
                             {name}
                         </div>
                         <p className="mt-3 max-w-sm text-sm text-muted-foreground">
