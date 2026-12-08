@@ -136,7 +136,7 @@ const classroom = [
 
 const faqs = [
     {
-        q: 'Is TypingLeague free?',
+        q: 'Is Keyzo free?',
         a: 'Yes. Lessons, practice and the typing test are free. We plan optional paid features for schools later, and the core learning will stay free.',
     },
     {
@@ -144,12 +144,12 @@ const faqs = [
         a: 'We count correct characters, divide by five (the standard length of a "word"), and divide by the minutes you actually spent typing. Accuracy is correct keystrokes divided by all keystrokes.',
     },
     {
-        q: 'Can children use TypingLeague?',
+        q: 'Can children use Keyzo?',
         a: 'Yes. Children under the consent age need a parent or guardian to approve their account by email, or they can use an account created by their school. Profiles of under-18s stay private and they see no ads.',
     },
     {
         q: 'Do I need to install anything?',
-        a: 'No. TypingLeague runs in your web browser on a computer, laptop or tablet with a keyboard.',
+        a: 'No. Keyzo runs in your web browser on a computer, laptop or tablet with a keyboard.',
     },
     {
         q: 'How do teachers get access?',
@@ -175,7 +175,7 @@ export default function Welcome({
             <Head title="Learn to type faster and more accurately">
                 <meta
                     name="description"
-                    content="TypingLeague teaches keyboard skills with step-by-step typing courses, daily practice, challenges and leaderboards, for individuals and classrooms."
+                    content="Keyzo teaches keyboard skills with step-by-step typing courses, daily practice, challenges and leaderboards, for individuals and classrooms."
                 />
             </Head>
 
@@ -192,7 +192,7 @@ export default function Welcome({
                             Keyboard skills for everyone
                         </p>
                         <h1 className="mt-5 text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-                            Learn to type faster, with fewer mistakes.
+                            Learn to type, climb the league.
                         </h1>
                         <p className="mt-5 max-w-xl text-lg text-muted-foreground">
                             Step-by-step lessons take you from the home row to

@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased: renamed to Keyzo
+
+- The product is now **Keyzo**, with the tagline "Learn to type, climb the league." (typingleague.com was not available.)
+- New "K" keycap logo, favicon and app icon.
+- The homepage headline is now "Learn to type, climb the league."
+- New installs name the top level "Keyzo Legend". Existing installs keep their level names; the Owner can rename them in Admin → Achievements.
+- `keyzo` joins the reserved usernames.
+- Internal names (`config/keymaster.php`, `KEYMASTER_*`, `keymaster:*` commands) are unchanged. Set `APP_NAME=Keyzo` in your `.env`.
+
 ## [Phase 6 – Admin portal] 2026-12-08
 
 ### Added

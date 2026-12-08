@@ -31,9 +31,9 @@ export function AdConsentBanner() {
                 Allow advertising cookies?
             </p>
             <p className="mt-1 text-sm text-muted-foreground">
-                Free accounts for adults show a few ads, which help keep
-                TypingLeague free for schools. The ad provider uses cookies to
-                choose them. Children and paid plans never see ads.
+                Free accounts for adults show a few ads, which help keep Keyzo
+                free for schools. The ad provider uses cookies to choose them.
+                Children and paid plans never see ads.
             </p>
             <div className="mt-3 flex gap-2">
                 <Button size="sm" onClick={() => answer('granted')}>

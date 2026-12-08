@@ -1,6 +1,6 @@
 {
     "$schema": "https://www.schemastore.org/package.json",
-    "name": "typingleague",
+    "name": "keyzo",
     "private": true,
     "type": "module",
     "scripts": {

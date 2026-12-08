@@ -5,7 +5,7 @@ export default function Privacy({ consentAge }: { consentAge: number }) {
     return (
         <ProsePage
             title="Privacy Policy"
-            description="How TypingLeague collects, uses and protects your information."
+            description="How Keyzo collects, uses and protects your information."
             lead={<LegalDraftNotice />}
         >
             <section>
@@ -57,8 +57,8 @@ export default function Privacy({ consentAge }: { consentAge: number }) {
                         that class.
                     </li>
                     <li>
-                        TypingLeague administrators, when needed to run the
-                        service. Their access to student records is logged.
+                        Keyzo administrators, when needed to run the service.
+                        Their access to student records is logged.
                     </li>
                     <li>
                         Other users, only if you choose a public profile or

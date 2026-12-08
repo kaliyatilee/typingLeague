@@ -1,6 +1,8 @@
-# TypingLeague
+# Keyzo
 
-> Formerly KeyMaster. Internal names (`config/keymaster.php`, `KEYMASTER_*` variables, `keymaster:*` commands, database names) keep the old name so existing installs keep working.
+**Learn to type, climb the league.**
+
+> Formerly KeyMaster, then TypingLeague. Internal names (`config/keymaster.php`, `KEYMASTER_*` variables, `keymaster:*` commands, database names) keep the old name so existing installs keep working.
 
 A keyboard-learning and typing competition platform for individual learners and schools.
 
@@ -18,7 +20,7 @@ A keyboard-learning and typing competition platform for individual learners and 
 ## Local setup
 
 ```bash
-git clone git@github.com:kaliyatilee/keymaster.git && cd keymaster
+git clone git@github.com:kaliyatilee/typingLeague.git && cd typingLeague
 composer install
 cp .env.example .env
 php artisan key:generate
