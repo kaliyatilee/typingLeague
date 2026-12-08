@@ -13,17 +13,35 @@ permissions:
 jobs:
   ci:
     runs-on: ubuntu-latest
+    name: ci (${{ matrix.database }})
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Recommended database.
+          - database: mysql-8.4
+            image: mysql:8.4
+            health: mysqladmin ping -h 127.0.0.1 -proot
+            lint: true
+          # Many Ubuntu servers ship MariaDB instead (10.11 on 24.04).
+          - database: mariadb-10.11
+            image: mariadb:10.11
+            health: healthcheck.sh --connect --innodb_initialized
+            lint: false
 
     services:
       mysql:
-        image: mysql:8.4
+        image: ${{ matrix.image }}
         env:
           MYSQL_ROOT_PASSWORD: root
           MYSQL_DATABASE: keymaster_test
+          MARIADB_ROOT_PASSWORD: root
+          MARIADB_DATABASE: keymaster_test
         ports:
           - 3306:3306
         options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1 -proot"
+          --health-cmd="${{ matrix.health }}"
           --health-interval=5s
           --health-timeout=5s
           --health-retries=20
@@ -70,7 +88,7 @@ jobs:
           fi
 
       - name: Keep the resolved composer.lock
-        if: always()
+        if: always() && matrix.lint
         uses: actions/upload-artifact@v4
         with:
           name: composer-lock
@@ -89,19 +107,19 @@ jobs:
           npm run build
 
       - name: Code style (Pint)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.lint }}
         run: vendor/bin/pint --test -v
 
       - name: Static analysis (PHPStan)
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.lint }}
         run: vendor/bin/phpstan analyse --no-progress --memory-limit=1G
 
       - name: Frontend lint and format
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.lint }}
         run: npm run check
 
       - name: TypeScript
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && matrix.lint }}
         run: npm run types:check
 
       - name: Migrations run cleanly from scratch, roll back and re-run

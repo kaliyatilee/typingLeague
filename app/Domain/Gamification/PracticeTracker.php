@@ -26,11 +26,14 @@ class PracticeTracker
     {
         $localDate = $attempt->ended_at->setTimezone($user->timezone)->toDateString();
 
+        // Plain parameters in the UPDATE part (no row alias, no VALUES())
+        // so the same statement runs on MySQL 8 and on MariaDB.
+        $now = now();
         DB::statement(
             'INSERT INTO practice_days (user_id, local_date, practice_ms, qualified, created_at, updated_at)
-             VALUES (?, ?, ?, 0, ?, ?) AS incoming
-             ON DUPLICATE KEY UPDATE practice_ms = practice_days.practice_ms + incoming.practice_ms, updated_at = incoming.updated_at',
-            [$user->id, $localDate, $attempt->elapsed_ms, now(), now()],
+             VALUES (?, ?, ?, 0, ?, ?)
+             ON DUPLICATE KEY UPDATE practice_ms = practice_ms + ?, updated_at = ?',
+            [$user->id, $localDate, $attempt->elapsed_ms, $now, $now, $attempt->elapsed_ms, $now],
         );
 
         $day = DB::table('practice_days')

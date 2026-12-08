@@ -9,6 +9,11 @@
 - `keyliga` (and the earlier `keyzo`) are reserved usernames.
 - Internal names (`config/keymaster.php`, `KEYMASTER_*`, `keymaster:*` commands) are unchanged. Set `APP_NAME=Keyliga` and `APP_URL=https://keyliga.com` in your `.env`.
 
+## Fixed: saving results on MariaDB
+
+- Saving a typing result failed on servers running MariaDB ("Your result could not be saved"): the daily-practice query used MySQL-only syntax. It now runs on both.
+- CI now runs migrations and the full test suite on MariaDB 10.11 as well as MySQL 8.4.
+
 ## [Phase 6 – Admin portal] 2026-12-08
 
 ### Added
