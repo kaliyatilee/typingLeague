@@ -59,7 +59,7 @@ return new class extends Migration
 
         foreach ($this->checks as $table => $constraints) {
             foreach (array_keys($constraints) as $name) {
-                DB::statement("ALTER TABLE `{$table}` DROP CHECK `{$name}`");
+                DB::statement("ALTER TABLE `{$table}` DROP CONSTRAINT `{$name}`");
             }
         }
     }
