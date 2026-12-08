@@ -11,6 +11,7 @@ use App\Models\LessonContent;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -138,7 +139,7 @@ class LessonAdminController extends Controller
 
         $newVersion = DB::transaction(function () use ($lesson, $data, $text) {
             $lesson->forceFill([
-                ...collect($data)->except('text')->all(),
+                ...Arr::except($data, ['text']),
                 'published_at' => $data['status'] === 'published' ? ($lesson->published_at ?? now()) : $lesson->published_at,
             ])->save();
 

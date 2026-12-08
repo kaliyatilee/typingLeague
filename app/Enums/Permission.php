@@ -52,10 +52,11 @@ enum Permission: string
                 self::Practice, self::TeacherAccess, self::ClassesManage,
                 self::AssignmentsManage, self::CompetitionsManage, self::ReportsDownload,
             ],
-            RoleName::Admin => array_values(array_filter(
+            // The Owner-only cases are declared last, so this stays a list.
+            RoleName::Admin => array_filter(
                 self::cases(),
                 fn (self $p) => ! in_array($p, self::OWNER_ONLY, true),
-            )),
+            ),
             RoleName::Owner => self::cases(),
         };
     }
