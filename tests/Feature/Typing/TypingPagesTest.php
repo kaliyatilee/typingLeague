@@ -93,7 +93,7 @@ class TypingPagesTest extends TypingTestCase
             ->assertInertia(fn ($page) => $page->has('attempts.data', 0));
     }
 
-    public function test_the_catalog_seeder_is_idempotent_and_versions_changed_text()
+    public function test_the_catalog_seeder_is_idempotent_and_never_replaces_edited_text()
     {
         (new CourseCatalogSeeder)->run();
 
@@ -103,10 +103,13 @@ class TypingPagesTest extends TypingTestCase
         $lesson = Lesson::query()->where('slug', 'meet-the-home-row')->firstOrFail();
         $this->assertSame(1, $lesson->contents()->count());
 
-        $lesson->currentContent->forceFill(['checksum' => str_repeat('0', 64)])->save();
+        // As if an admin had edited the lesson: seeding again keeps their text.
+        $lesson->currentContent->forceFill(['body' => 'Edited in the admin area.', 'checksum' => str_repeat('0', 64)])->save();
+        $lesson->forceFill(['title' => 'Edited title'])->save();
         (new CourseCatalogSeeder)->run();
 
-        $this->assertSame(2, $lesson->contents()->count());
-        $this->assertSame(2, $lesson->currentContent()->firstOrFail()->version);
+        $this->assertSame(1, $lesson->contents()->count());
+        $this->assertSame('Edited in the admin area.', $lesson->currentContent()->firstOrFail()->body);
+        $this->assertSame('Edited title', $lesson->fresh()->title);
     }
 }

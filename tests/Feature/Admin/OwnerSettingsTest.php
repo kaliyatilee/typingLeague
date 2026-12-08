@@ -34,7 +34,8 @@ class OwnerSettingsTest extends TestCase
         $this->actingAs($admin)->get(route('admin.settings.plans'))->assertForbidden();
 
         $owner = User::factory()->owner()->create();
-        $this->actingAs($owner)->withSession([])->get(route('admin.settings.payments'))->assertRedirect(route('password.confirm'));
+        $this->flushSession();
+        $this->actingAs($owner)->get(route('admin.settings.payments'))->assertRedirect(route('password.confirm'));
 
         $this->owner();
         foreach (['admin.settings', 'admin.settings.payments', 'admin.settings.ads', 'admin.settings.plans'] as $route) {

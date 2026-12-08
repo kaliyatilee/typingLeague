@@ -98,7 +98,7 @@ class PlanController extends Controller
             'limits.max_teachers' => ['nullable', 'integer', 'min:1', 'max:100000'],
             'limits.managed_accounts' => ['boolean'],
             'limits.ad_free' => ['boolean'],
-            'prices' => [$plan->is_free ? 'prohibited' : 'required', 'array'],
+            'prices' => $plan->is_free ? ['prohibited'] : ['required', 'array'],
             'prices.1' => ['nullable', 'numeric', 'min:0.5', 'max:100000'],
             'prices.3' => ['nullable', 'numeric', 'min:0.5', 'max:100000'],
             'prices.12' => ['nullable', 'numeric', 'min:0.5', 'max:100000'],

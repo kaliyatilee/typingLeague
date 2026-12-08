@@ -15,13 +15,15 @@ class MobileConfigController extends Controller
     public function __invoke(): JsonResponse
     {
         $admob = (array) config('keymaster.admob');
+        // Empty .env values arrive as '': send null so the app can tell "not set".
+        $ids = fn (mixed $ids): array => array_map(fn ($v) => is_string($v) && $v !== '' ? $v : null, (array) $ids);
 
         return response()->json([
             'app' => config('app.name'),
             'admob' => [
                 'enabled' => (bool) ($admob['enabled'] ?? false),
-                'android' => (array) ($admob['android'] ?? []),
-                'ios' => (array) ($admob['ios'] ?? []),
+                'android' => $ids($admob['android'] ?? []),
+                'ios' => $ids($admob['ios'] ?? []),
             ],
         ])->setPublic()->setMaxAge(300);
     }
