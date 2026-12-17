@@ -23,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->encryptCookies(except: ['appearance', 'sidebar_state']);
+$middleware->trustProxies(at: '*');
 
         // Keystroke logs contain spaces and line breaks as typed characters.
         // Trimming would turn " " into null and break every genuine log.
