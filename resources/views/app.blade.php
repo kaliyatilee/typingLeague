@@ -3,6 +3,9 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        @if (config('keymaster.ads.client_id'))
+            <meta name="google-adsense-account" content="{{ config('keymaster.ads.client_id') }}">
+        @endif
 
         {{-- Inline script to detect system dark mode preference and apply it immediately --}}
         <script>

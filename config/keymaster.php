@@ -100,7 +100,7 @@ return [
     // Ads are shown only to signed-in adults without a paid plan, after
     // they accept advertising cookies. Never to children or school accounts.
     'ads' => [
-        'enabled' => (bool) env('ADS_ENABLED', false),
+        'enabled' => env('APP_ENV') === 'production' && (bool) env('ADS_ENABLED', false),
         'client_id' => env('ADSENSE_CLIENT_ID'),
         'slot_id' => env('ADSENSE_SLOT_ID'),
     ],
