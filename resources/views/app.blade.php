@@ -7,7 +7,6 @@
             <meta name="google-adsense-account" content="{{ config('keymaster.ads.client_id') }}">
         @endif
 
-        {{-- Inline script to detect system dark mode preference and apply it immediately --}}
         <script>
             (function() {
                 const appearance = '{{ $appearance ?? "system" }}';
